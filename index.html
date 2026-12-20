@@ -353,6 +353,12 @@ section[id]{scroll-margin-top:64px;}
 .acct .no{font-weight:700;letter-spacing:.02em;color:#fff;font-variant-numeric:tabular-nums;}
 .acct .who{font-size:13px;color:rgba(255,255,255,.75);}
 .flow-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;}
+@media (max-width:400px){
+  .hero-actions .btn,.flow-actions .btn{font-size:14.5px;padding:0 18px;}
+}
+@media (max-width:345px){
+  .hero-actions .btn,.flow-actions .btn{font-size:13px;padding:0 14px;}
+}
 @media (min-width:860px){
   .steps{grid-template-columns:1fr 1fr;column-gap:48px;}
   .step:nth-child(2){border-bottom:1px solid rgba(255,255,255,.18);}
@@ -422,7 +428,7 @@ footer .fine-dark{margin-top:16px;font-size:12px;color:rgba(247,245,240,.5);}
 /* ---------- dock (mobile sticky CTA) ---------- */
 .dock{
   position:fixed;left:0;right:0;bottom:0;z-index:70;
-  display:flex;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+  display:flex;align-items:stretch;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));
   background:rgba(247,245,240,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
   border-top:1px solid rgba(30,28,25,.08);
   transform:translateY(110%);transition:transform .3s ease;
@@ -430,18 +436,20 @@ footer .fine-dark{margin-top:16px;font-size:12px;color:rgba(247,245,240,.5);}
 .dock.show{transform:translateY(0);}
 .dock a{
   display:inline-flex;align-items:center;justify-content:center;gap:6px;
-  min-height:50px;padding:0 4px;border-radius:14px;font-size:13px;font-weight:700;white-space:nowrap;
+  min-height:50px;padding:0 10px;border-radius:14px;font-size:13px;font-weight:700;line-height:1.28;text-align:center;
 }
 .dock .tel{flex:none;width:48px;padding:0;border:1px solid var(--line);background:#fff;font-size:19px;}
-.dock .k{flex:1 1 auto;background:#FEE500;color:#191600;}
-.dock .n{flex:1.2 1 auto;background:var(--ink);color:var(--ivory);}
+.dock .n{flex:none;background:var(--ink);color:var(--ivory);white-space:nowrap;}
+.dock .k{flex:1 1 auto;min-width:0;background:#FEE500;color:#191600;white-space:normal;text-wrap:balance;}
 @media (max-width:374px){
-  .dock a{font-size:12px;}
+  .dock{gap:6px;padding-left:12px;padding-right:12px;}
+  .dock a{font-size:12px;padding:0 8px;}
+  .dock .tel{width:44px;padding:0;}
 }
-@media (max-width:359px){
-  .dock{gap:6px;padding-left:10px;padding-right:10px;}
-  .dock a{font-size:11px;}
-  .dock .tel{width:44px;}
+@media (max-width:329px){
+  .dock{gap:5px;padding-left:10px;padding-right:10px;}
+  .dock a{font-size:11.5px;padding:0 6px;}
+  .dock .tel{width:40px;}
 }
 @media (min-width:600px){
   .dock a{font-size:14.5px;}
@@ -545,8 +553,8 @@ dialog.lb::backdrop{background:rgba(12,11,9,.94);}
       <h1>제주 브라이덜샤워,<br>돌담과 숲이 들어오는<br>통유리 뷰에서</h1>
       <p class="hero-sub">제주시 노형동 프라이빗 파티룸 · 공간대여 <b>스튜디오 위</b> <span style="display:inline-block;margin-left:4px;font-family:var(--serif);letter-spacing:.14em;font-size:12.5px;white-space:nowrap;">STUDIO WE JEJU</span></p>
       <div class="hero-actions">
-        <a class="btn btn-ivory" href="https://m.booking.naver.com/booking/12/bizes/1329635" target="_blank" rel="noopener">네이버 예약하기</a>
-        <a class="btn btn-ghost" href="https://pf.kakao.com/_qlTRn" target="_blank" rel="noopener">카카오 채널 보증금 반환 계좌 남기기</a>
+        <a class="btn btn-ivory" href="https://m.booking.naver.com/booking/12/bizes/1329635" target="_blank" rel="noopener">1. 네이버 예약하기</a>
+        <a class="btn btn-ghost" href="https://pf.kakao.com/_qlTRn" target="_blank" rel="noopener">2. 카카오 채널로 보증금 반환 계좌 남기기</a>
       </div>
       <div class="hero-meta">
         <span><span class="star">★</span> 4.91 · 방문자 리뷰 293</span>
@@ -679,7 +687,7 @@ dialog.lb::backdrop{background:rgba(12,11,9,.94);}
               <li>드레스 30벌 이상 · 모든 소품 무료 대여</li>
               <li>통유리 돌담 · 숲 뷰 프라이빗 대관</li>
             </ul>
-            <div class="cta"><a class="btn btn-key" href="https://m.booking.naver.com/booking/12/bizes/1329635" target="_blank" rel="noopener">네이버 예약</a></div>
+            <div class="cta"><a class="btn btn-key" href="https://m.booking.naver.com/booking/12/bizes/1329635" target="_blank" rel="noopener">1. 네이버 예약하기</a></div>
           </div>
         </article>
 
@@ -698,7 +706,7 @@ dialog.lb::backdrop{background:rgba(12,11,9,.94);}
               <li>대형 빔 프로젝터 · 조명 연출</li>
               <li>저녁 타임 추천</li>
             </ul>
-            <div class="cta"><a class="btn btn-key" href="https://m.booking.naver.com/booking/12/bizes/1329635" target="_blank" rel="noopener">네이버 예약</a></div>
+            <div class="cta"><a class="btn btn-key" href="https://m.booking.naver.com/booking/12/bizes/1329635" target="_blank" rel="noopener">1. 네이버 예약하기</a></div>
           </div>
         </article>
 
@@ -717,7 +725,7 @@ dialog.lb::backdrop{background:rgba(12,11,9,.94);}
               <li>가족 촬영에 넉넉한 프라이빗 공간</li>
               <li>네이버 예약으로 날짜 선택</li>
             </ul>
-            <div class="cta"><a class="btn btn-key" href="https://m.booking.naver.com/booking/12/bizes/1329635" target="_blank" rel="noopener">네이버 예약</a></div>
+            <div class="cta"><a class="btn btn-key" href="https://m.booking.naver.com/booking/12/bizes/1329635" target="_blank" rel="noopener">1. 네이버 예약하기</a></div>
           </div>
         </article>
 
@@ -790,7 +798,7 @@ dialog.lb::backdrop{background:rgba(12,11,9,.94);}
           <li><span class="mk">4</span><span><b>풍선 상단 데코</b> 서비스 제공</span></li>
         </ul>
         <p class="fine">인스타그램 팔로우 후 캡처 화면을 전달하시면 이벤트 혜택이 적용됩니다. · 헬륨 풍선 추가 옵션도 준비되어 있어요.</p>
-        <a class="btn btn-kakao" href="https://pf.kakao.com/_qlTRn" target="_blank" rel="noopener">카카오 채널 보증금 반환 계좌 남기기</a>
+        <a class="btn btn-kakao" href="https://pf.kakao.com/_qlTRn" target="_blank" rel="noopener">2. 카카오 채널로 보증금 반환 계좌 남기기</a>
       </div>
     </div>
   </section>
@@ -897,8 +905,8 @@ dialog.lb::backdrop{background:rgba(12,11,9,.94);}
         </li>
       </ol>
       <div class="flow-actions">
-        <a class="btn btn-ivory" href="https://m.booking.naver.com/booking/12/bizes/1329635" target="_blank" rel="noopener">네이버 예약 바로가기</a>
-        <a class="btn btn-kakao" href="https://pf.kakao.com/_qlTRn" target="_blank" rel="noopener">카카오 채널 보증금 반환 계좌 남기기</a>
+        <a class="btn btn-ivory" href="https://m.booking.naver.com/booking/12/bizes/1329635" target="_blank" rel="noopener">1. 네이버 예약하기</a>
+        <a class="btn btn-kakao" href="https://pf.kakao.com/_qlTRn" target="_blank" rel="noopener">2. 카카오 채널로 보증금 반환 계좌 남기기</a>
       </div>
     </div>
   </section>
@@ -990,8 +998,8 @@ dialog.lb::backdrop{background:rgba(12,11,9,.94);}
         <div class="loc-card reveal">
           <h3>예약 · 문의</h3>
           <div class="contact-list">
-            <a href="https://m.booking.naver.com/booking/12/bizes/1329635" target="_blank" rel="noopener"><span>네이버 예약 <small>· 날짜 · 타임 선택</small></span><span class="arrow">→</span></a>
-            <a href="https://pf.kakao.com/_qlTRn" target="_blank" rel="noopener"><span>카카오 채널 보증금 반환 계좌 남기기 <small>· 스튜디오위 제주</small></span><span class="arrow">→</span></a>
+            <a href="https://m.booking.naver.com/booking/12/bizes/1329635" target="_blank" rel="noopener"><span>1. 네이버 예약하기 <small>· 날짜 · 타임 선택</small></span><span class="arrow">→</span></a>
+            <a href="https://pf.kakao.com/_qlTRn" target="_blank" rel="noopener"><span>2. 카카오 채널로 보증금 반환 계좌 남기기 <small>· 스튜디오위 제주</small></span><span class="arrow">→</span></a>
             <a href="https://www.instagram.com/studio_we_jeju" target="_blank" rel="noopener"><span>인스타그램 <small>· @studio_we_jeju</small></span><span class="arrow">→</span></a>
             <a href="https://m.place.naver.com/place/1382657315/home" target="_blank" rel="noopener"><span>네이버 플레이스 <small>· 리뷰 312 · 별점 4.91</small></span><span class="arrow">→</span></a>
           </div>
@@ -1030,8 +1038,8 @@ dialog.lb::backdrop{background:rgba(12,11,9,.94);}
 <!-- mobile sticky dock -->
 <nav class="dock" id="dock" aria-label="빠른 예약">
   <a class="tel" href="tel:050714141352" aria-label="전화 걸기">☎</a>
-  <a class="k" href="https://pf.kakao.com/_qlTRn" target="_blank" rel="noopener">카카오 채널 보증금 반환 계좌 남기기</a>
-  <a class="n" href="https://m.booking.naver.com/booking/12/bizes/1329635" target="_blank" rel="noopener">네이버 예약</a>
+  <a class="n" href="https://m.booking.naver.com/booking/12/bizes/1329635" target="_blank" rel="noopener">1. 네이버 예약하기</a>
+  <a class="k" href="https://pf.kakao.com/_qlTRn" target="_blank" rel="noopener">2. 카카오 채널로 보증금 반환 계좌 남기기</a>
 </nav>
 
 <dialog class="lb" id="lightbox" aria-label="사진 크게 보기">
