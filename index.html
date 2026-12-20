@@ -169,6 +169,46 @@ section[id]{scroll-margin-top:64px;}
   .fact + .fact{border-left:1px solid var(--line);padding-left:26px;}
 }
 
+/* ---------- review highlight bar ---------- */
+.rev-bar-sec{
+  background:linear-gradient(90deg,#F4EEE3 0%,#FBF7EF 52%,#F2EADC 100%);
+  border-bottom:1px solid var(--line);
+}
+.rev-bar{
+  display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px 12px;
+  padding:14px 0 15px;
+  -webkit-tap-highlight-color:transparent;
+}
+.rev-bar:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:12px;}
+.rev-bar:active{opacity:.72;}
+.rev-badge{
+  justify-self:start;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;line-height:1.45;
+  padding:4px 11px;border-radius:999px;
+  background:rgba(255,253,249,.86);border:1px solid #E4D7C2;
+  font-size:11.5px;font-weight:700;letter-spacing:-.01em;color:var(--ink);
+  font-variant-numeric:tabular-nums;
+}
+.rev-badge .star{color:var(--gold);font-size:11px;}
+.rev-badge .dot{color:var(--gold-2);margin:0 1px;}
+.rev-badge .cnt{font-weight:500;color:var(--ink-2);}
+.rev-quote{
+  grid-column:1 / -1;grid-row:2;min-width:0;
+  font-family:var(--batang);font-size:14px;line-height:1.55;color:var(--ink-2);letter-spacing:-.015em;
+}
+.rev-more{
+  justify-self:end;display:inline-flex;align-items:center;gap:3px;white-space:nowrap;
+  font-size:12.5px;font-weight:700;letter-spacing:.01em;color:var(--olive);
+  padding-bottom:1px;border-bottom:1px solid rgba(62,77,58,.35);
+}
+.rev-more .chev{font-family:var(--serif);font-size:18px;line-height:1;color:var(--gold);margin-top:-2px;transition:transform .2s ease;}
+.rev-bar:hover .rev-more .chev{transform:translateX(2px);}
+@media (min-width:860px){
+  .rev-bar{grid-template-columns:auto 1fr auto;gap:22px;padding:16px 0 17px;}
+  .rev-badge{font-size:12px;padding:5px 13px;}
+  .rev-quote{grid-column:auto;grid-row:auto;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .rev-more{font-size:13px;}
+}
+
 /* ---------- about ---------- */
 .about-head{display:grid;gap:8px;max-width:720px;}
 .about-grid{display:grid;gap:28px;margin-top:34px;}
@@ -573,6 +613,17 @@ dialog.lb::backdrop{background:rgba(12,11,9,.94);}
         <div class="fact"><dt>TIME</dt><dd>3시간 타임<small>10:00 · 14:00 · 18:00</small></dd></div>
         <div class="fact"><dt>PARKING</dt><dd>1층 무료 주차<small>정문 옆 · 옆쪽 (최대 10대)</small></dd></div>
       </dl>
+    </div>
+  </section>
+
+  <!-- REVIEW HIGHLIGHT BAR -->
+  <section class="rev-bar-sec" aria-label="베스트 리뷰">
+    <div class="wrap">
+      <a class="rev-bar" href="#reviews" data-ga-event="reviews_highlight_click">
+        <span class="rev-badge"><span class="star" aria-hidden="true">★</span> 4.91 <span class="dot" aria-hidden="true">·</span> <span class="cnt">방문자 리뷰 293건</span></span>
+        <span class="rev-quote">“따로 꾸미지 않아도 공간 자체가 예뻐서 어디서 사진을 찍든 분위기 있게 나오더라고요!”</span>
+        <span class="rev-more">후기 보기 <span class="chev" aria-hidden="true">›</span></span>
+      </a>
     </div>
   </section>
 
@@ -1104,13 +1155,15 @@ dialog.lb::backdrop{background:rgba(12,11,9,.94);}
     var a = t && t.closest ? t.closest('a[href]') : null;
     if (!a || typeof gtag !== 'function') return;
     var href = a.getAttribute('href') || '';
-    var name = '';
-    if (href.indexOf('booking.naver.com') !== -1) name = 'naver_booking_click';
-    else if (href.indexOf('pf.kakao.com') !== -1) name = 'kakao_channel_click';
-    else if (href.indexOf('map.naver.com') !== -1 || href.indexOf('map.kakao.com') !== -1) name = 'map_click';
-    else if (href.indexOf('m.place.naver.com') !== -1) name = 'naver_place_click';
-    else if (href.indexOf('instagram.com') !== -1) name = 'instagram_click';
-    else if (href.indexOf('tel:') === 0) name = 'tel_click';
+    var name = a.getAttribute('data-ga-event') || '';
+    if (!name) {
+      if (href.indexOf('booking.naver.com') !== -1) name = 'naver_booking_click';
+      else if (href.indexOf('pf.kakao.com') !== -1) name = 'kakao_channel_click';
+      else if (href.indexOf('map.naver.com') !== -1 || href.indexOf('map.kakao.com') !== -1) name = 'map_click';
+      else if (href.indexOf('m.place.naver.com') !== -1) name = 'naver_place_click';
+      else if (href.indexOf('instagram.com') !== -1) name = 'instagram_click';
+      else if (href.indexOf('tel:') === 0) name = 'tel_click';
+    }
     if (!name) return;
     try {
       gtag('event', name, {
