@@ -177,7 +177,7 @@ section[id]{scroll-margin-top:64px;}
 }
 .rev-bar{
   display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px 12px;
-  padding:14px 0 15px;
+  padding:14px 0 2px;
   -webkit-tap-highlight-color:transparent;
 }
 .rev-bar:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:12px;}
@@ -203,11 +203,48 @@ section[id]{scroll-margin-top:64px;}
 }
 .rev-more .chev{font-family:var(--serif);font-size:18px;line-height:1;color:var(--gold);margin-top:-2px;transition:transform .2s ease;}
 .rev-bar:hover .rev-more .chev{transform:translateX(2px);}
+.rev-photos{min-width:0;}
+.rev-strip-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:10px 0 8px;}
+.rev-strip-title{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;letter-spacing:.13em;color:var(--gold);white-space:nowrap;}
+.rev-strip-title::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--gold-2);flex:0 0 auto;}
+.rev-strip-hint{font-size:11px;color:var(--muted);letter-spacing:-.01em;white-space:nowrap;}
+.rev-strip{
+  display:flex;gap:8px;margin:0;padding:0 0 14px;list-style:none;
+  overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;
+  scroll-snap-type:x proximity;scrollbar-width:none;max-width:100%;
+}
+.rev-strip::-webkit-scrollbar{display:none;}
+.rev-strip li{flex:0 0 auto;scroll-snap-align:start;}
+.rev-thumb{
+  position:relative;display:block;width:clamp(72px,20vw,84px);aspect-ratio:1 / 1;
+  border-radius:16px;overflow:hidden;background:var(--sand);isolation:isolate;
+  box-shadow:0 1px 2px rgba(30,28,25,.08),0 8px 16px -10px rgba(30,28,25,.45);
+  -webkit-tap-highlight-color:transparent;
+  transition:transform .16s ease, box-shadow .2s ease;
+}
+.rev-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .45s cubic-bezier(.2,.7,.2,1);}
+.rev-thumb::after{content:"";position:absolute;inset:0;border-radius:inherit;border:1px solid rgba(255,255,255,.6);pointer-events:none;}
+.rev-thumb:active{transform:scale(.96);}
+.rev-play{
+  position:absolute;top:5px;right:5px;width:18px;height:18px;border-radius:50%;
+  display:inline-flex;align-items:center;justify-content:center;
+  background:rgba(24,21,17,.58);color:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25);
+  -webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);pointer-events:none;
+}
+.rev-play svg{display:block;width:7px;height:7px;margin-left:1px;fill:currentColor;}
+@media (hover:hover){
+  .rev-thumb:hover{box-shadow:0 2px 4px rgba(30,28,25,.1),0 10px 18px -8px rgba(30,28,25,.5);}
+  .rev-thumb:hover img{transform:scale(1.06);}
+}
 @media (min-width:860px){
-  .rev-bar{grid-template-columns:auto 1fr auto;gap:22px;padding:16px 0 17px;}
+  .rev-bar{grid-template-columns:auto 1fr auto;gap:22px;padding:16px 0 2px;}
   .rev-badge{font-size:12px;padding:5px 13px;}
   .rev-quote{grid-column:auto;grid-row:auto;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   .rev-more{font-size:13px;}
+  .rev-strip-head{margin:12px 0 9px;}
+  .rev-strip-title{font-size:11px;}
+  .rev-strip{gap:10px;padding-bottom:16px;}
+  .rev-thumb{border-radius:18px;}
 }
 
 /* ---------- about ---------- */
@@ -625,6 +662,22 @@ dialog.lb::backdrop{background:rgba(12,11,9,.94);}
         <span class="rev-quote">“따로 꾸미지 않아도 공간 자체가 예뻐서 어디서 사진을 찍든 분위기 있게 나오더라고요!”</span>
         <span class="rev-more">후기 보기 <span class="chev" aria-hidden="true">›</span></span>
       </a>
+      <div class="rev-photos">
+        <div class="rev-strip-head">
+          <span class="rev-strip-title">네이버 사진·영상 리뷰</span>
+          <span class="rev-strip-hint">탭하면 네이버로 이동 <span aria-hidden="true">↗</span></span>
+        </div>
+        <ul class="rev-strip" aria-label="네이버 방문자 영상 리뷰 최신 8">
+          <li><a class="rev-thumb" href="https://m.place.naver.com/place/1382657315/review/visitor" target="_blank" rel="noopener" data-ga-event="naver_photo_review_click" aria-label="네이버 영상 리뷰 1 보기 (새 창)"><img src="assets/reviews/rev-1.jpg" alt="화이트 드레스를 입고 거울 셀카를 찍는 예비신부" width="320" height="320" decoding="async"><span class="rev-play" aria-hidden="true"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span></a></li>
+          <li><a class="rev-thumb" href="https://m.place.naver.com/place/1382657315/review/visitor" target="_blank" rel="noopener" data-ga-event="naver_photo_review_click" aria-label="네이버 영상 리뷰 2 보기 (새 창)"><img src="assets/reviews/rev-2.jpg" alt="풍선 아치와 생화, 촛불로 꾸민 테이블" width="320" height="320" decoding="async"><span class="rev-play" aria-hidden="true"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span></a></li>
+          <li><a class="rev-thumb" href="https://m.place.naver.com/place/1382657315/review/visitor" target="_blank" rel="noopener" data-ga-event="naver_photo_review_click" aria-label="네이버 영상 리뷰 3 보기 (새 창)"><img src="assets/reviews/rev-3.jpg" alt="통유리 너머 돌담 뷰와 드레스 마네킹" width="320" height="320" loading="lazy" decoding="async"><span class="rev-play" aria-hidden="true"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span></a></li>
+          <li><a class="rev-thumb" href="https://m.place.naver.com/place/1382657315/review/visitor" target="_blank" rel="noopener" data-ga-event="naver_photo_review_click" aria-label="네이버 영상 리뷰 4 보기 (새 창)"><img src="assets/reviews/rev-4.jpg" alt="화이트 풍선과 생화, 촛불 데코" width="320" height="320" loading="lazy" decoding="async"><span class="rev-play" aria-hidden="true"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span></a></li>
+          <li><a class="rev-thumb" href="https://m.place.naver.com/place/1382657315/review/visitor" target="_blank" rel="noopener" data-ga-event="naver_photo_review_click" aria-label="네이버 영상 리뷰 5 보기 (새 창)"><img src="assets/reviews/rev-5.jpg" alt="촬영 현장에 모인 예비신부와 친구들" width="320" height="320" loading="lazy" decoding="async"><span class="rev-play" aria-hidden="true"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span></a></li>
+          <li><a class="rev-thumb" href="https://m.place.naver.com/place/1382657315/review/visitor" target="_blank" rel="noopener" data-ga-event="naver_photo_review_click" aria-label="네이버 영상 리뷰 6 보기 (새 창)"><img src="assets/reviews/rev-6.jpg" alt="저녁 조명이 켜진 다이닝 공간" width="320" height="320" loading="lazy" decoding="async"><span class="rev-play" aria-hidden="true"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span></a></li>
+          <li><a class="rev-thumb" href="https://m.place.naver.com/place/1382657315/review/visitor" target="_blank" rel="noopener" data-ga-event="naver_photo_review_click" aria-label="네이버 영상 리뷰 7 보기 (새 창)"><img src="assets/reviews/rev-7.jpg" alt="창가 테이블과 돌담 뷰" width="320" height="320" loading="lazy" decoding="async"><span class="rev-play" aria-hidden="true"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span></a></li>
+          <li><a class="rev-thumb" href="https://m.place.naver.com/place/1382657315/review/visitor" target="_blank" rel="noopener" data-ga-event="naver_photo_review_click" aria-label="네이버 영상 리뷰 8 보기 (새 창)"><img src="assets/reviews/rev-8.jpg" alt="꽃과 촛불, 분홍 풍선 데코" width="320" height="320" loading="lazy" decoding="async"><span class="rev-play" aria-hidden="true"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span></a></li>
+        </ul>
+      </div>
     </div>
   </section>
 
