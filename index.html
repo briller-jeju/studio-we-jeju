@@ -277,6 +277,12 @@ section[id]{scroll-margin-top:64px;}
 .event-list b{font-weight:700;}
 .event-card .fine{position:relative;margin-top:16px;}
 .event-card .btn{margin-top:18px;position:relative;}
+@media (max-width:420px){
+  .event-card .btn{max-width:100%;white-space:normal;text-align:center;line-height:1.35;padding:10px 16px;text-wrap:balance;}
+}
+@media (max-width:345px){
+  .event-card .btn{font-size:13.5px;padding:10px 12px;}
+}
 @media (min-width:860px){
   .event-card{padding:52px 54px 46px;}
   .event-list{grid-template-columns:1fr 1fr;gap:12px;}
@@ -409,11 +415,22 @@ footer .fine-dark{margin-top:16px;font-size:12px;color:rgba(247,245,240,.5);}
 .dock.show{transform:translateY(0);}
 .dock a{
   display:inline-flex;align-items:center;justify-content:center;gap:6px;
-  min-height:50px;border-radius:14px;font-size:14.5px;font-weight:700;white-space:nowrap;
+  min-height:50px;padding:0 4px;border-radius:14px;font-size:13px;font-weight:700;white-space:nowrap;
 }
-.dock .tel{flex:none;width:52px;border:1px solid var(--line);background:#fff;font-size:19px;}
-.dock .k{flex:1;background:#FEE500;color:#191600;}
-.dock .n{flex:1.2;background:var(--ink);color:var(--ivory);}
+.dock .tel{flex:none;width:48px;padding:0;border:1px solid var(--line);background:#fff;font-size:19px;}
+.dock .k{flex:1 1 auto;background:#FEE500;color:#191600;}
+.dock .n{flex:1.2 1 auto;background:var(--ink);color:var(--ivory);}
+@media (max-width:374px){
+  .dock a{font-size:12px;}
+}
+@media (max-width:359px){
+  .dock{gap:6px;padding-left:10px;padding-right:10px;}
+  .dock a{font-size:11px;}
+  .dock .tel{width:44px;}
+}
+@media (min-width:600px){
+  .dock a{font-size:14.5px;}
+}
 @media (min-width:860px){.dock{display:none;}}
 
 /* ---------- lightbox ---------- */
@@ -514,7 +531,7 @@ dialog.lb::backdrop{background:rgba(12,11,9,.94);}
       <p class="hero-sub">제주시 노형동 프라이빗 파티룸 · 공간대여 <b>스튜디오 위</b> <span style="display:inline-block;margin-left:4px;font-family:var(--serif);letter-spacing:.14em;font-size:12.5px;white-space:nowrap;">STUDIO WE JEJU</span></p>
       <div class="hero-actions">
         <a class="btn btn-ivory" href="https://m.booking.naver.com/booking/12/bizes/1329635" target="_blank" rel="noopener">네이버 예약하기</a>
-        <a class="btn btn-ghost" href="https://pf.kakao.com/_qlTRn" target="_blank" rel="noopener">카카오톡 채널 문의</a>
+        <a class="btn btn-ghost" href="https://pf.kakao.com/_qlTRn" target="_blank" rel="noopener">카카오 채널 보증금 반환 계좌 남기기</a>
       </div>
       <div class="hero-meta">
         <span><span class="star">★</span> 4.91 · 방문자 리뷰 293</span>
@@ -758,7 +775,7 @@ dialog.lb::backdrop{background:rgba(12,11,9,.94);}
           <li><span class="mk">4</span><span><b>풍선 상단 데코</b> 서비스 제공</span></li>
         </ul>
         <p class="fine">인스타그램 팔로우 후 캡처 화면을 전달하시면 이벤트 혜택이 적용됩니다. · 헬륨 풍선 추가 옵션도 준비되어 있어요.</p>
-        <a class="btn btn-kakao" href="https://pf.kakao.com/_qlTRn" target="_blank" rel="noopener">카카오톡 채널 추가하고 혜택 받기</a>
+        <a class="btn btn-kakao" href="https://pf.kakao.com/_qlTRn" target="_blank" rel="noopener">카카오 채널 보증금 반환 계좌 남기기</a>
       </div>
     </div>
   </section>
@@ -866,7 +883,7 @@ dialog.lb::backdrop{background:rgba(12,11,9,.94);}
       </ol>
       <div class="flow-actions">
         <a class="btn btn-ivory" href="https://m.booking.naver.com/booking/12/bizes/1329635" target="_blank" rel="noopener">네이버 예약 바로가기</a>
-        <a class="btn btn-kakao" href="https://pf.kakao.com/_qlTRn" target="_blank" rel="noopener">카카오톡 채널 문의</a>
+        <a class="btn btn-kakao" href="https://pf.kakao.com/_qlTRn" target="_blank" rel="noopener">카카오 채널 보증금 반환 계좌 남기기</a>
       </div>
     </div>
   </section>
@@ -959,7 +976,7 @@ dialog.lb::backdrop{background:rgba(12,11,9,.94);}
           <h3>예약 · 문의</h3>
           <div class="contact-list">
             <a href="https://m.booking.naver.com/booking/12/bizes/1329635" target="_blank" rel="noopener"><span>네이버 예약 <small>· 날짜 · 타임 선택</small></span><span class="arrow">→</span></a>
-            <a href="https://pf.kakao.com/_qlTRn" target="_blank" rel="noopener"><span>카카오톡 채널 <small>· 스튜디오위 제주</small></span><span class="arrow">→</span></a>
+            <a href="https://pf.kakao.com/_qlTRn" target="_blank" rel="noopener"><span>카카오 채널 보증금 반환 계좌 남기기 <small>· 스튜디오위 제주</small></span><span class="arrow">→</span></a>
             <a href="https://www.instagram.com/studio_we_jeju" target="_blank" rel="noopener"><span>인스타그램 <small>· @studio_we_jeju</small></span><span class="arrow">→</span></a>
             <a href="https://m.place.naver.com/place/1382657315/home" target="_blank" rel="noopener"><span>네이버 플레이스 <small>· 리뷰 312 · 별점 4.91</small></span><span class="arrow">→</span></a>
           </div>
@@ -998,7 +1015,7 @@ dialog.lb::backdrop{background:rgba(12,11,9,.94);}
 <!-- mobile sticky dock -->
 <nav class="dock" id="dock" aria-label="빠른 예약">
   <a class="tel" href="tel:050714141352" aria-label="전화 걸기">☎</a>
-  <a class="k" href="https://pf.kakao.com/_qlTRn" target="_blank" rel="noopener">카카오톡 문의</a>
+  <a class="k" href="https://pf.kakao.com/_qlTRn" target="_blank" rel="noopener">카카오 채널 보증금 반환 계좌 남기기</a>
   <a class="n" href="https://m.booking.naver.com/booking/12/bizes/1329635" target="_blank" rel="noopener">네이버 예약</a>
 </nav>
 
